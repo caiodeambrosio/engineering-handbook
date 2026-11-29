@@ -49,13 +49,13 @@ cd <pasta>
 
 ## Documentação
 
-- Guia de desenvolvimento: `docs/guia-de-desenvolvimento.md`
+- Processo de desenvolvimento: [Engineering Handbook](https://github.com/caiodeambrosio/engineering-handbook)
 - Decisões de arquitetura: `docs/adr/`
 - <!-- outros documentos relevantes -->
 
 ## Contribuição
 
-<!-- Como propor mudanças: branches, Conventional Commits, Pull Requests (ver docs/guia-de-desenvolvimento.md, seção Convenções). -->
+<!-- Como propor mudanças: branches, Conventional Commits, Pull Requests (ver a seção Convenções do guia do Engineering Handbook). -->
 
 ## Licença
 

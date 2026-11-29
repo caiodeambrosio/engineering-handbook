@@ -1,6 +1,6 @@
 # Guia do processo de desenvolvimento
 
-> Documento vivo. Marque os itens conforme avança. Quando uma decisão mudar, registre-a em um novo ADR (`docs/adr/`) e atualize o Radar Tecnológico. O guia só muda se a decisão alterar o processo ou os caminhos dos documentos.
+> Documento vivo, compartilhado por todos os projetos que o seguem. Os projetos não copiam o guia nem os modelos: apontam para este repositório. Quando uma decisão de um projeto mudar, ela é registrada em um novo ADR do projeto (`docs/adr/`) e no Radar Tecnológico dele, e o guia continua igual.
 
 ## Sumário
 
@@ -30,10 +30,12 @@
 ## Como usar este guia
 
 - As fases **não são uma cascata**. As fases 1 a 6 preparam o terreno. Depois disso, o trabalho segue em ciclos curtos, e cada ciclo entrega uma **fatia vertical**: API + app + testes + documentação + deploy.
-- Cada fase diz o que produzir e onde guardar no repositório (📁). Os caminhos seguem a [estrutura de referência](#estrutura-do-repositório). Se o projeto adotar outra estrutura, registre a escolha em ADR e atualize os caminhos deste guia.
+- Cada fase diz o que produzir e onde guardar no repositório do projeto (📁). Os caminhos seguem a [estrutura de referência](#estrutura-do-repositório). Se o projeto adotar outra estrutura, registre a escolha em um ADR do projeto, com a correspondência entre os caminhos deste guia e os do projeto.
 - **Este guia descreve o processo, não as decisões.** Toda escolha relevante (stack, estrutura, banco, autenticação, hospedagem…) vira um ADR em `docs/adr/`. O guia não cita ADRs: a tabela "Já adotadas" do Radar Tecnológico do projeto liga cada tecnologia em uso ao ADR que a decidiu. Assim, quando uma decisão mudar, só o radar precisa ser atualizado, e o guia continua valendo.
 - **O guia não cita ferramentas nem bibliotecas.** Ele cita só padrões de mercado (normas, especificações, boas práticas). As exceções são a convenção de diagramas (Mermaid) e os destinos em `.github/`, porque os modelos de PR e de issue estão no formato do GitHub. Onde uma escolha de ferramenta é necessária, a fase diz onde registrá-la: em um ADR, se for uma decisão de arquitetura, ou no próprio documento da fase. As alternativas de cada escolha ficam no Radar Tecnológico do projeto ([modelo](templates/radar-tecnologico.md)), que serve de ponto de partida para a seção "Opções consideradas" do ADR.
-- Os modelos de documentos ficam na pasta [`templates/`](templates/), ao lado deste guia (📄). Para criar um documento, copie o modelo para o destino indicado na fase e preencha. O comentário no topo de cada modelo diz em qual modelo de mercado ele se baseia. O [índice de documentos](#índice-de-documentos) reúne todos em uma tabela.
+- Os modelos de documentos ficam na pasta [`templates/`](templates/) deste repositório (📄) e só vão para o projeto quando o documento é criado. Para criar um documento, abra o modelo, copie o conteúdo para o destino indicado na fase e preencha. As instruções de cada modelo ficam em comentários (`<!-- -->`), que o GitHub esconde na visualização normal: abra o modelo na visão **Code** ou **Raw** para vê-las. O comentário do topo diz também em qual modelo de mercado ele se baseia. O [índice de documentos](#índice-de-documentos) reúne todos em uma tabela.
+- Se o destino citado no comentário de um modelo for diferente do caminho que o projeto adotou em ADR, vale o do projeto.
+- Os checklists das fases não são marcados aqui. Copie-os para o quadro de tarefas do projeto (ex.: uma issue por fase) e acompanhe o andamento lá.
 - A [Definition of Done](#definition-of-done) vale para toda tarefa, em qualquer fase.
 
 ## Práticas transversais
@@ -57,7 +59,6 @@ projeto/
 ├── packages/
 │   └── domain/            # tipos, validações e regras de negócio puras, sem dependência de framework
 ├── docs/
-│   ├── guia-de-desenvolvimento.md
 │   ├── product/           # visão, personas, concorrentes, roadmap
 │   ├── requirements/      # user stories, regras de negócio, requisitos não funcionais
 │   ├── design/            # especificação de UX/UI e link do protótipo
@@ -67,14 +68,13 @@ projeto/
 │   ├── release/           # política de privacidade, termos, checklist de cada versão
 │   ├── operations/        # SLOs, runbooks/ e postmortems/
 │   ├── retrospectives/    # retrospectivas de cada marco
-│   ├── templates/         # modelos de todos os documentos do guia
 │   └── glossary.md        # glossário do domínio
 ├── infra/                 # banco local, infraestrutura como código
 ├── .github/
 │   ├── workflows/         # CI/CD
-│   ├── ISSUE_TEMPLATE/    # modelos de issue (relato de bug)
-│   └── pull_request_template.md
-└── README.md              # visão geral e como rodar o projeto
+│   ├── ISSUE_TEMPLATE/    # modelo de bug (opcional: pode vir do repositório .github da conta)
+│   └── pull_request_template.md  # opcional, pelo mesmo motivo
+└── README.md              # visão geral, como rodar o projeto e link para este guia
 ```
 
 Duas regras valem para qualquer variação dessa estrutura: `packages/` nunca importa nada de `apps/`, e a documentação em `docs/` muda no mesmo PR que o código que ela descreve.
@@ -315,7 +315,7 @@ Comece depois de concluir as fases 1 a 6. A primeira fatia é a primeira volta d
 - [ ] Toda mudança entra por Pull Request, revisado por outra pessoa (em projeto individual, autorrevisão)
 - [ ] Análise automática de dependências vulneráveis e análise estática de segurança, com as ferramentas em ADR
 
-📁 Testes unitários onde a convenção da linguagem escolhida mandar. Testes e2e da API em `apps/api/test/`. Testes de ponta a ponta do app em `apps/mobile/`, na pasta que a ferramenta escolhida usar. Estratégia de testes em `docs/architecture/estrategia-de-testes.md`. Modelo de PR em `.github/pull_request_template.md`
+📁 Testes unitários onde a convenção da linguagem escolhida mandar. Testes e2e da API em `apps/api/test/`. Testes de ponta a ponta do app em `apps/mobile/`, na pasta que a ferramenta escolhida usar. Estratégia de testes em `docs/architecture/estrategia-de-testes.md`. Modelo de PR em `.github/pull_request_template.md` do projeto ou, para valer em todos os repositórios da conta ou organização, no mesmo caminho dentro de um repositório público chamado `.github`
 
 📄 Modelos:
 
@@ -389,7 +389,7 @@ Comece depois de concluir as fases 1 a 6. A primeira fatia é a primeira volta d
 - [ ] Dependências atualizadas, incluindo os upgrades de versão dos frameworks do app e do backend
 - [ ] Retrospectiva a cada marco e post-mortem para cada incidente
 
-📁 Post-mortems em `docs/operations/postmortems/`. Retrospectivas em `docs/retrospectives/`. Bugs e dívida técnica ficam como issues no repositório remoto, com o modelo de bug em `.github/ISSUE_TEMPLATE/`
+📁 Post-mortems em `docs/operations/postmortems/`. Retrospectivas em `docs/retrospectives/`. Bugs e dívida técnica ficam como issues no repositório remoto, com o modelo de bug em `.github/ISSUE_TEMPLATE/` do projeto ou do repositório `.github` da conta, como o modelo de PR (fase 9)
 
 📄 Modelos:
 
@@ -418,7 +418,7 @@ Comece depois de concluir as fases 1 a 6. A primeira fatia é a primeira volta d
 | Roadmap | 5 | [`roadmap.md`](templates/roadmap.md) | Now-Next-Later | `docs/product/roadmap.md` |
 | README | 6 a 8 | [`readme.md`](templates/readme.md) | Standard Readme | `README.md`, `apps/api/README.md`, `apps/mobile/README.md` |
 | Estratégia de Testes | 9 | [`estrategia-de-testes.md`](templates/estrategia-de-testes.md) | ISO/IEC/IEEE 29119-3 e pirâmide de testes | `docs/architecture/estrategia-de-testes.md` |
-| Modelo de Pull Request | 9 | [`pull-request.md`](templates/pull-request.md) | Modelos de PR do GitHub | `.github/pull_request_template.md` |
+| Modelo de Pull Request | 9 | [`pull-request.md`](templates/pull-request.md) | Modelos de PR do GitHub | `.github/pull_request_template.md`, no projeto ou no repositório `.github` da conta |
 | Changelog | 10 | [`changelog.md`](templates/changelog.md) | Keep a Changelog e SemVer | `apps/api/CHANGELOG.md`, `apps/mobile/CHANGELOG.md` |
 | Runbook | 11 e 13 | [`runbook.md`](templates/runbook.md) | Estrutura usual de runbooks em SRE | `docs/operations/runbooks/titulo-curto.md` |
 | Política de Privacidade | 12 | [`politica-de-privacidade.md`](templates/politica-de-privacidade.md) | LGPD, arts. 9 e 18 | `docs/release/politica-de-privacidade.md` |
@@ -427,7 +427,7 @@ Comece depois de concluir as fases 1 a 6. A primeira fatia é a primeira volta d
 | SLOs | 13 | [`slo.md`](templates/slo.md) | Google SRE Workbook | `docs/operations/slo.md` |
 | Post-mortem | 14 | [`postmortem.md`](templates/postmortem.md) | Google SRE Book | `docs/operations/postmortems/AAAA-MM-DD-titulo-curto.md` |
 | Retrospectiva | 14 | [`retrospectiva.md`](templates/retrospectiva.md) | Derby e Larsen (Agile Retrospectives) | `docs/retrospectives/AAAA-MM-DD-nome-do-marco.md` |
-| Relato de bug | 14 | [`bug-report.md`](templates/bug-report.md) | Modelos de issue do GitHub | `.github/ISSUE_TEMPLATE/bug-report.md` |
+| Relato de bug | 14 | [`bug-report.md`](templates/bug-report.md) | Modelos de issue do GitHub | `.github/ISSUE_TEMPLATE/bug-report.md`, no projeto ou no repositório `.github` da conta |
 
 ## Referências
 

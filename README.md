@@ -55,10 +55,13 @@ Cada modelo diz, no comentário do topo, em qual referência se baseia. Entre el
 
 ## Como usar em um projeto
 
-1. Copie `guia-de-desenvolvimento.md` para a pasta `docs/` do projeto e a pasta `templates/` para `docs/templates/`. Os links entre o guia e os modelos continuam funcionando.
-2. Siga as fases 1 a 6 para preparar o projeto. Depois, trabalhe em ciclos de fatia vertical.
-3. Para cada entregável, copie o modelo para o destino indicado na fase e preencha.
-4. Registre cada decisão de tecnologia em um ADR e as alternativas no Radar Tecnológico. Se o projeto usar outra estrutura de pastas, ajuste os caminhos do guia a partir da [estrutura de referência](guia-de-desenvolvimento.md#estrutura-do-repositório).
+O projeto não copia o guia nem os modelos: ele aponta para este repositório e guarda só os próprios documentos.
+
+1. No README do projeto, coloque o link para este repositório. O [modelo de README](templates/readme.md) já traz o link na seção Documentação. Para seguir uma versão fixa do guia, use o link permanente de um commit em vez da `main`.
+2. Siga as fases 1 a 6 para preparar o projeto. Depois, trabalhe em ciclos de fatia vertical. Copie os checklists das fases para o quadro de tarefas do projeto (ex.: uma issue por fase) e acompanhe o andamento lá.
+3. Para cada entregável, abra o modelo em [`templates/`](templates/), copie o conteúdo para o destino indicado na fase e preencha. As instruções dos modelos ficam em comentários, que o GitHub esconde na visualização normal: abra o modelo na visão **Code** ou **Raw** para vê-las.
+4. Registre cada decisão de tecnologia em um ADR do projeto e as alternativas no Radar Tecnológico. Se o projeto usar outra estrutura de pastas, registre em ADR a correspondência com a [estrutura de referência](guia-de-desenvolvimento.md#estrutura-do-repositório).
+5. Para não copiar os modelos de PR e de relato de bug em cada projeto, coloque-os em um repositório público chamado `.github` na sua conta ou organização, em `.github/pull_request_template.md` e `.github/ISSUE_TEMPLATE/bug-report.md`. O GitHub usa esses arquivos em todos os repositórios da conta que não tiverem os próprios.
 
 Os exemplos dos modelos usam um app fictício de lista de tarefas. Troque pelos exemplos do seu domínio.
 
