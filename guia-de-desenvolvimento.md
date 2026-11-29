@@ -1,6 +1,6 @@
 # Guia do processo de desenvolvimento
 
-> Documento vivo. Marque os itens conforme avança. Quando uma decisão mudar, registre a mudança em um ADR (`docs/adr/`) e atualize este guia.
+> Documento vivo. Marque os itens conforme avança. Quando uma decisão mudar, registre-a em um novo ADR (`docs/adr/`) e atualize o Radar Tecnológico. O guia só muda se a decisão alterar o processo ou os caminhos dos documentos.
 
 ## Sumário
 
@@ -47,7 +47,7 @@
 
 ### Estrutura do repositório
 
-Os caminhos deste guia supõem um monorepo com o backend, o app mobile e um pacote de domínio compartilhado entre os dois. A estrutura definitiva é decidida em ADR na fase 4. Esta é a estrutura de referência:
+Os caminhos deste guia supõem um monorepo com o backend, o app mobile e um pacote de domínio compartilhado entre os dois. O pacote compartilhado só existe se a API e o app usarem a mesma linguagem. Se não usarem, o que os dois compartilham é o contrato OpenAPI, e as regras de domínio ficam dentro da API. A estrutura definitiva é decidida em ADR na fase 4. Esta é a estrutura de referência:
 
 ```
 projeto/
@@ -108,7 +108,7 @@ Assim dá para seguir um requisito da especificação até o código e os testes
 
 ### Diagramas
 
-Diagramas são escritos em Mermaid, dentro dos próprios documentos. Assim ficam versionados junto do texto e aparecem renderizados no GitHub e no preview do VS Code.
+Diagramas são escritos em Mermaid, dentro dos próprios documentos. Assim ficam versionados junto do texto e aparecem renderizados no GitHub e na maioria dos editores de código.
 
 ### Definition of Done
 
@@ -116,7 +116,7 @@ Uma tarefa só está pronta quando:
 
 - [ ] Os critérios de aceite foram atendidos
 - [ ] Há testes, e eles passam no CI
-- [ ] Lint e typecheck estão sem erros
+- [ ] A análise estática (lint e, se a linguagem tiver, verificação de tipos) está sem erros
 - [ ] A documentação foi atualizada (OpenAPI, ADR, README, se for o caso)
 - [ ] O PR foi revisado e entrou na `main`
 - [ ] A mudança está em staging e foi verificada
@@ -142,7 +142,7 @@ flowchart LR
 Comece depois de concluir as fases 1 a 6. A primeira fatia é a primeira volta do ciclo de entrega mostrado no diagrama da visão geral. Escolha a funcionalidade mais simples que ainda atravesse todas as camadas. Num app de lista de tarefas, por exemplo, seria **"Criar e listar tarefas"**, sem autenticação no primeiro momento:
 
 1. User story e critérios de aceite em `docs/requirements/`
-2. Tipo `Task` e regras de validação em `packages/domain`, com testes
+2. Tipo `Task` e regras de validação em `packages/domain` (ou no domínio da API, se não houver pacote compartilhado), com testes
 3. Módulo `tasks` na API: entidade, migração, `POST /tasks` e `GET /tasks`
 4. Tela de lista e formulário de criação no app
 5. Teste de ponta a ponta da API e um teste de ponta a ponta no app
@@ -217,7 +217,7 @@ Comece depois de concluir as fases 1 a 6. A primeira fatia é a primeira volta d
 - [ ] Radar Tecnológico criado, com as opções de cada decisão ainda em aberto
 - [ ] Diagramas C4 de contexto e de containers
 - [ ] Estilo arquitetural do backend, em ADR
-- [ ] Banco de dados e ORM, em ADR
+- [ ] Banco de dados e forma de acesso a ele (ORM, query builder ou SQL direto), em ADR
 - [ ] Modelo de dados (diagrama ER)
 - [ ] Contrato da API em OpenAPI. Decidir em ADR entre *design-first* (escrever o contrato antes) e *code-first* (gerar o contrato a partir do código)
 - [ ] Estratégia de autenticação, em ADR
@@ -239,7 +239,7 @@ Comece depois de concluir as fases 1 a 6. A primeira fatia é a primeira volta d
 
 **Entregável principal: o Roadmap**, no formato Now-Next-Later. O roadmap mostra a direção do produto; o quadro de tarefas acompanha a execução.
 
-- [ ] Método: Kanban (adequado para quem trabalha sozinho ou em time pequeno)
+- [ ] Método de trabalho definido (ex.: Kanban, que funciona bem para quem trabalha sozinho ou em time pequeno)
 - [ ] Quadro de tarefas com as colunas Backlog → Pronto → Em andamento → Em revisão → Feito, com a ferramenta registrada no radar
 - [ ] Roadmap por marcos: MVP, v1, v2…
 - [ ] Cada item do quadro ligado a uma user story de `docs/requirements/` pelo identificador (`US-NNN`)
@@ -255,7 +255,7 @@ Comece depois de concluir as fases 1 a 6. A primeira fatia é a primeira volta d
 - [ ] Repositório remoto criado, com a branch `main` protegida
 - [ ] Estrutura de pastas criada conforme o ADR de organização do repositório
 - [ ] Projetos iniciais do backend, do app e do código compartilhado gerados com a stack decidida
-- [ ] Verificação de tipos no modo mais estrito em todos os pacotes
+- [ ] Verificação de tipos no modo mais estrito em todos os pacotes, se a linguagem tiver
 - [ ] Lint e formatação automática de código, com as ferramentas em ADR
 - [ ] Hooks de commit que rodam lint e formatação, e validação das mensagens no padrão Conventional Commits, com as ferramentas em ADR
 - [ ] Banco de dados local para desenvolvimento, configurado em `infra/`, com a ferramenta em ADR
@@ -272,9 +272,9 @@ Comece depois de concluir as fases 1 a 6. A primeira fatia é a primeira volta d
 
 - [ ] Um módulo por contexto de domínio
 - [ ] Camadas: controller → caso de uso → domínio → repositório. As regras de domínio não dependem do framework
-- [ ] Banco + ORM com migrações versionadas
+- [ ] Acesso ao banco conforme o ADR, com migrações versionadas
 - [ ] Validação de toda entrada, com a abordagem em ADR
-- [ ] Erros padronizados com filtro global, no formato Problem Details (RFC 9457)
+- [ ] Erros padronizados com tratamento centralizado, no formato Problem Details (RFC 9457)
 - [ ] Autenticação e autorização: cada usuário acessa somente os próprios dados
 - [ ] Logs estruturados, limite de requisições (rate limiting), cabeçalhos de segurança HTTP e CORS, com as bibliotecas em ADR
 - [ ] Documentação OpenAPI publicada, conforme o ADR do contrato da API
@@ -293,10 +293,10 @@ Comece depois de concluir as fases 1 a 6. A primeira fatia é a primeira volta d
 - [ ] Organização por feature (`src/features/<feature>/`)
 - [ ] Navegação entre telas
 - [ ] Gerenciamento do estado vindo da API e do estado local do app, em ADR
-- [ ] Formulários com validação que reaproveita as regras de `packages/domain`, com as bibliotecas em ADR
+- [ ] Formulários com validação, reaproveitando as regras de `packages/domain` quando houver o pacote compartilhado, com as bibliotecas em ADR
 - [ ] Cliente HTTP tipado, gerado a partir do OpenAPI
 - [ ] Armazenamento seguro de tokens no dispositivo e armazenamento local para dados offline, com as bibliotecas em ADR
-- [ ] Desbloqueio por biometria (se for requisito)
+- [ ] Recursos do aparelho exigidos pelos requisitos (ex.: notificações, câmera, biometria)
 - [ ] Estados de carregamento, erro e vazio em todas as telas
 - [ ] Internacionalização e acessibilidade
 
@@ -312,10 +312,10 @@ Comece depois de concluir as fases 1 a 6. A primeira fatia é a primeira volta d
 - [ ] Testes de integração da API com banco real e testes de ponta a ponta da API
 - [ ] Testes de componentes no app
 - [ ] Testes de ponta a ponta no app, nos fluxos críticos (ex.: login e o fluxo principal do produto)
-- [ ] Toda mudança entra por Pull Request, com autorrevisão
+- [ ] Toda mudança entra por Pull Request, revisado por outra pessoa (em projeto individual, autorrevisão)
 - [ ] Análise automática de dependências vulneráveis e análise estática de segurança, com as ferramentas em ADR
 
-📁 Testes unitários ao lado do código (`*.spec.ts`, ou a convenção da linguagem escolhida). Testes e2e da API em `apps/api/test/`. Testes de ponta a ponta do app em `apps/mobile/`, na pasta que a ferramenta escolhida usar. Estratégia de testes em `docs/architecture/estrategia-de-testes.md`. Modelo de PR em `.github/pull_request_template.md`
+📁 Testes unitários onde a convenção da linguagem escolhida mandar. Testes e2e da API em `apps/api/test/`. Testes de ponta a ponta do app em `apps/mobile/`, na pasta que a ferramenta escolhida usar. Estratégia de testes em `docs/architecture/estrategia-de-testes.md`. Modelo de PR em `.github/pull_request_template.md`
 
 📄 Modelos:
 
@@ -326,9 +326,9 @@ Comece depois de concluir as fases 1 a 6. A primeira fatia é a primeira volta d
 
 **Entregável principal: o pipeline de CI/CD funcionando**, com um `CHANGELOG.md` por app registrando o que muda em cada versão.
 
-- [ ] Pipeline de CI em `.github/workflows/`: install → lint → typecheck → test → build, rodando só nos pacotes afetados pela mudança
+- [ ] Pipeline de CI em `.github/workflows/`: instalação → análise estática → testes → build, rodando só nos pacotes afetados pela mudança
 - [ ] Deploy automático da API em staging a cada merge na `main`
-- [ ] Build dos binários, envio às lojas e atualizações OTA do app, com o serviço em ADR
+- [ ] Build dos binários e envio às lojas, com o serviço em ADR. Atualizações OTA do app, se a stack permitir
 - [ ] Versionamento semântico e changelog, com a ferramenta em ADR
 
 📁 Workflows em `.github/workflows/`. Configuração de build do app em `apps/mobile/`. Um `CHANGELOG.md` por app, gerado pela ferramenta de versionamento
@@ -343,7 +343,7 @@ Comece depois de concluir as fases 1 a 6. A primeira fatia é a primeira volta d
 - [ ] Banco gerenciado, com backups automáticos e um teste de restauração
 - [ ] Segredos guardados no provedor e no CI
 - [ ] HTTPS e domínio
-- [ ] (Opcional, para praticar) Infraestrutura como código, com a ferramenta em ADR
+- [ ] (Opcional) Infraestrutura como código, com a ferramenta em ADR
 
 📁 Infraestrutura como código em `infra/`. Procedimentos passo a passo (deploy manual, restauração de backup) em `docs/operations/runbooks/`
 

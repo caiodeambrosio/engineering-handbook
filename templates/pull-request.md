@@ -24,6 +24,6 @@ O checklist repete a Definition of Done do guia de desenvolvimento.
 
 - [ ] Os critérios de aceite foram atendidos
 - [ ] Há testes, e eles passam no CI
-- [ ] Lint e typecheck estão sem erros
+- [ ] A análise estática (lint e, se a linguagem tiver, verificação de tipos) está sem erros
 - [ ] A documentação foi atualizada (OpenAPI, ADR, README, se for o caso)
 - [ ] Nenhum segredo ou dado pessoal foi incluído

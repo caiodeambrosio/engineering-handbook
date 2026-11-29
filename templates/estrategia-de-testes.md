@@ -31,7 +31,7 @@ Na coluna Ferramenta, use só ferramentas já decididas e registradas em ADR.
 
 | Nível | O que cobre | Ferramenta | Onde fica | Quando roda |
 | --- | --- | --- | --- | --- |
-| Unitário | Regras de domínio e funções puras | <!-- ADR --> | Ao lado do código (ex.: `*.spec.ts`) | A cada commit e no CI |
+| Unitário | Regras de domínio e funções puras | <!-- ADR --> | Conforme a convenção da linguagem | A cada commit e no CI |
 | Integração (API) | API com banco real | <!-- ADR --> | `apps/api/test/` | No CI |
 | Ponta a ponta (API) | Endpoints completos | <!-- ADR --> | `apps/api/test/` | No CI |
 | Componentes (mobile) | Telas e componentes isolados | <!-- ADR --> | Ao lado do código | No CI |
@@ -48,7 +48,7 @@ Na coluna Ferramenta, use só ferramentas já decididas e registradas em ADR.
 ## 5. Critérios de entrada, saída e conclusão
 
 - **Para abrir um PR:** testes do que mudou escritos e passando localmente.
-- **Para fazer merge:** CI verde (lint, typecheck, testes, build).
+- **Para fazer merge:** CI verde (análise estática, testes, build).
 - **Para liberar uma versão:** fluxos críticos de ponta a ponta passando, sem bugs abertos de gravidade alta.
 
 ## 6. Dados de teste
