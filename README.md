@@ -10,7 +10,7 @@ O guia diz o que produzir em cada fase de um projeto, onde guardar cada artefato
 
 | Conteúdo | O que tem |
 | --- | --- |
-| [`guia-de-desenvolvimento.md`](guia-de-desenvolvimento.md) | As 14 fases do processo, com entregáveis e checklists; as convenções (estrutura do repositório, branches, commits, rastreabilidade, Definition of Done); e o índice de documentos |
+| [`guia-de-desenvolvimento.md`](guia-de-desenvolvimento.md) | As fases 0 a 14 do processo, com entregáveis e checklists; as convenções (estrutura do repositório, branches, commits, rastreabilidade, Definition of Done); e o índice de documentos |
 | [`templates/`](templates/) | 26 modelos de documentos, um para cada entregável do guia |
 
 ## Princípios
@@ -25,6 +25,7 @@ O guia diz o que produzir em cada fase de um projeto, onde guardar cada artefato
 
 | Fase | Entregável principal |
 | --- | --- |
+| 0. Repositório, marcos e issues | Repositório remoto com os marcos e uma issue por fase, antes de qualquer documento |
 | 1. Descoberta e concepção | Documento de Visão, a partir do briefing |
 | 2. Levantamento de requisitos | Especificação de Requisitos: user stories, regras de negócio, requisitos não funcionais e glossário |
 | 3. Design de UX/UI | Especificação de UX/UI e protótipo navegável, validado pelo cliente |
@@ -57,8 +58,8 @@ Cada modelo diz, no comentário do topo, em qual referência se baseia. Entre el
 
 O projeto não copia o guia nem os modelos: ele aponta para este repositório e guarda só os próprios documentos.
 
-1. No README do projeto, coloque o link para este repositório. O [modelo de README](templates/readme.md) já traz o link na seção Documentação. Para seguir uma versão fixa do guia, use o link permanente de um commit em vez da `main`.
-2. Siga as fases 1 a 6 para preparar o projeto. Depois, trabalhe em ciclos de fatia vertical. Copie os checklists das fases para o quadro de tarefas do projeto (ex.: uma issue por fase) e acompanhe o andamento lá.
+1. Comece pela [fase 0](guia-de-desenvolvimento.md#0-repositório-marcos-e-issues) do guia, antes de qualquer documento: crie o repositório remoto, os marcos e uma issue por fase, e faça o primeiro commit com um README mínimo. O README traz o link para o guia, fixado no commit que o projeto vai seguir, o mesmo dos links das issues. O [modelo de README](templates/readme.md), usado na fase 6, mantém esse link na seção Documentação.
+2. Siga as fases 1 a 6 para preparar o projeto e marque o andamento nas issues de fase. Depois, trabalhe em ciclos de fatia vertical.
 3. Para cada entregável, abra o modelo em [`templates/`](templates/), copie o conteúdo para o destino indicado na fase e preencha. As instruções dos modelos ficam em comentários, que o GitHub esconde na visualização normal: abra o modelo na visão **Code** ou **Raw** para vê-las.
 4. Registre cada decisão de tecnologia em um ADR do projeto e as alternativas no Radar Tecnológico. Se o projeto usar outra estrutura de pastas, registre em ADR a correspondência com a [estrutura de referência](guia-de-desenvolvimento.md#estrutura-do-repositório).
 5. Para não copiar os modelos de PR e de relato de bug em cada projeto, coloque-os em um repositório público chamado `.github` na sua conta ou organização, em `.github/pull_request_template.md` e `.github/ISSUE_TEMPLATE/bug-report.md`. O GitHub usa esses arquivos em todos os repositórios da conta que não tiverem os próprios.
