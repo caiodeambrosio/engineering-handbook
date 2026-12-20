@@ -99,6 +99,8 @@ chore: atualiza dependências
 
 Tipos mais usados: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `ci`. O escopo é o pacote: `api`, `mobile`, `domain`, `adr`.
 
+**Pausa antes do commit:** antes de cada commit, há uma pausa para o responsável pelo projeto conferir tudo o que foi criado, alterado e removido, com a lista de arquivos e o diff de cada um. O commit só é feito depois dessa conferência, mesmo quando a mudança foi preparada por outra pessoa ou gerada por uma ferramenta. A revisão do PR continua valendo, mas acontece tarde: até lá, a mudança já está no histórico e no repositório remoto, e um arquivo errado, um segredo ou um dado pessoal fica difícil de tirar.
+
 ### Rastreabilidade
 
 Todo requisito tem um identificador permanente, que nunca é reaproveitado: `US-NNN` para histórias, `RN-NN` para regras de negócio e `RNF-NN` para requisitos não funcionais. Os identificadores ligam os artefatos entre si:
