@@ -49,7 +49,7 @@ cd <pasta>
 
 ## Documentação
 
-- Processo de desenvolvimento: [Engineering Handbook](https://github.com/caiodeambrosio/engineering-handbook)
+- Processo de desenvolvimento: [Engineering Handbook](https://github.com/caiodeambrosio/engineering-handbook/blob/COMMIT/guia-de-desenvolvimento.md), na versão do commit `COMMIT` <!-- troque COMMIT pelo commit do guia que o projeto segue, o mesmo do README mínimo e das issues de fase -->
 - Decisões de arquitetura: `docs/adr/`
 - <!-- outros documentos relevantes -->
 

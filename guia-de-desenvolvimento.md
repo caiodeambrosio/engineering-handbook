@@ -10,6 +10,7 @@
 - [Visão geral](#visão-geral)
 - [Primeira fatia vertical sugerida](#primeira-fatia-vertical-sugerida)
 - [Fases](#fases)
+  - [0. Repositório, marcos e issues](#0-repositório-marcos-e-issues)
   - [1. Descoberta e concepção](#1-descoberta-e-concepção)
   - [2. Levantamento de requisitos](#2-levantamento-de-requisitos)
   - [3. Design de UX/UI](#3-design-de-uxui)
@@ -29,13 +30,14 @@
 
 ## Como usar este guia
 
+- **Todo projeto começa pela [fase 0](#0-repositório-marcos-e-issues)**: criar o repositório remoto, os marcos e uma issue por fase. Nenhum documento do projeto, nem mesmo o briefing, é produzido antes disso.
 - As fases **não são uma cascata**. As fases 1 a 6 preparam o terreno. Depois disso, o trabalho segue em ciclos curtos, e cada ciclo entrega uma **fatia vertical**: API + app + testes + documentação + deploy.
 - Cada fase tem uma lista de arquivos (📁) com o que produzir e onde guardar no repositório do projeto. Os caminhos seguem a [estrutura de referência](#estrutura-do-repositório). Se o projeto adotar outra estrutura, registre a escolha em um ADR do projeto, com a correspondência entre os caminhos deste guia e os do projeto.
 - **Este guia descreve o processo, não as decisões.** Toda escolha relevante (stack, estrutura, banco, autenticação, hospedagem…) vira um ADR em `docs/adr/`. O guia não cita ADRs: a tabela "Já adotadas" do Radar Tecnológico do projeto liga cada tecnologia em uso ao ADR que a decidiu. Assim, quando uma decisão mudar, só o radar precisa ser atualizado, e o guia continua valendo.
 - **O guia não cita ferramentas nem bibliotecas.** Ele cita só padrões de mercado (normas, especificações, boas práticas). As exceções são a convenção de diagramas (Mermaid) e os destinos em `.github/`, porque os modelos de PR e de issue estão no formato do GitHub. Onde uma escolha de ferramenta é necessária, a fase diz onde registrá-la: em um ADR, se for uma decisão de arquitetura, ou no próprio documento da fase. As alternativas de cada escolha ficam no Radar Tecnológico do projeto ([modelo](templates/radar-tecnologico.md)), que serve de ponto de partida para a seção "Opções consideradas" do ADR.
 - Os modelos de documentos ficam na pasta [`templates/`](templates/) deste repositório (📄) e só vão para o projeto quando o documento é criado. Para criar um documento, abra o modelo, copie o conteúdo para o destino indicado na fase e preencha. As instruções de cada modelo ficam em comentários (`<!-- -->`), que o GitHub esconde na visualização normal: abra o modelo na visão **Code** ou **Raw** para vê-las. O comentário do topo diz também em qual modelo de mercado ele se baseia. O [índice de documentos](#índice-de-documentos) reúne todos em uma tabela.
 - Se o destino citado no comentário de um modelo for diferente do caminho que o projeto adotou em ADR, vale o do projeto.
-- Os checklists das fases não são marcados aqui. Copie-os para o quadro de tarefas do projeto (ex.: uma issue por fase) e acompanhe o andamento lá.
+- Os checklists das fases não são marcados aqui. Na fase 0, cada fase de 1 a 13 vira uma issue do projeto, com o checklist copiado, e o andamento é marcado nela.
 - A [Definition of Done](#definition-of-done) vale para toda tarefa, em qualquer fase.
 - **Cliente ou responsável pelo produto** é quem pede o produto e aprova o resultado. Em um projeto contratado, é o cliente. Em um projeto interno ou próprio, é quem responde pelo produto, que pode ser você. No diagrama da visão geral, ele aparece só como "cliente". Os itens marcados com "se houver cliente" só valem para projetos contratados.
 - Cada aprovação fica registrada no histórico de versões do documento aprovado, com quem aprovou e a data. A aprovação de uma versão do app fica no checklist de release.
@@ -184,16 +186,25 @@ flowchart LR
         A5("&nbsp;<br/>&nbsp;<br/>&nbsp;"):::vazio
         A1 ~~~ A2 ~~~ A3 ~~~ A4 ~~~ A5
     end
-    S1 --> S2 --> S3 --> S4 --> S5 --> S6
+    subgraph S0["0. Repositório"]
+        direction TB
+        P1("<b>Repositório remoto</b><br/>Vazio, com nome e<br/>visibilidade decididos")
+        P2("<b>Marcos e issues</b><br/>Uma issue por fase,<br/>com o checklist")
+        P3("<b>Primeiro commit</b><br/>README mínimo, com<br/>o link para o guia")
+        P4("<b>Proteção da main</b><br/>Daqui em diante,<br/>tudo entra por PR")
+        P5("&nbsp;<br/>&nbsp;<br/>&nbsp;"):::vazio
+        P1 ~~~ P2 ~~~ P3 ~~~ P4 ~~~ P5
+    end
+    S0 --> S1 --> S2 --> S3 --> S4 --> S5 --> S6
     S6 ---->|próxima fatia| S5
 
     classDef default fill:#c2c2c2,stroke:#a8a8a8,color:#1b1b1b
     classDef vazio fill:none,stroke:none
     classDef coluna fill:none,stroke:#808080,stroke-width:2px
-    class S1,S2,S3,S4,S5,S6 coluna
+    class S0,S1,S2,S3,S4,S5,S6 coluna
 ```
 
-Cada coluna é uma fase ou um grupo de fases, com a mesma numeração da seção [Fases](#fases), e cada cartão corresponde a um ou mais itens dos checklists dessas fases. As quatro primeiras colunas preparam o projeto, e as duas últimas formam o ciclo de entrega, que se repete a cada fatia vertical. As setas mostram a ordem em que o trabalho começa, e não etapas fechadas: dá para voltar a uma fase anterior sempre que algo mudar. Se uma fase deste guia ganhar ou perder uma etapa, o diagrama muda no mesmo PR.
+Cada coluna é uma fase ou um grupo de fases, com a mesma numeração da seção [Fases](#fases), e cada cartão corresponde a um ou mais itens dessas fases. As cinco primeiras colunas preparam o projeto, e as duas últimas formam o ciclo de entrega, que se repete a cada fatia vertical. As setas mostram a ordem em que o trabalho começa, e não etapas fechadas: dá para voltar a uma fase anterior sempre que algo mudar. Se uma fase deste guia ganhar ou perder uma etapa, o diagrama muda no mesmo PR.
 
 ## Primeira fatia vertical sugerida
 
@@ -210,6 +221,44 @@ Comece depois de concluir as fases 1 a 6. A primeira fatia é a primeira volta d
 ---
 
 ## Fases
+
+### 0. Repositório, marcos e issues
+
+**Objetivo:** deixar prontos o repositório remoto e o acompanhamento das fases antes de qualquer documento. Nenhum documento do projeto, nem mesmo o briefing, é produzido antes desta fase. Ela não vira issue: é ela que cria as issues das fases 1 a 13.
+
+1. Decida o nome e a visibilidade do repositório (público ou privado).
+   - O nome pode ser provisório: a plataforma redireciona o endereço antigo quando o repositório é renomeado.
+   - A visibilidade vem antes de tudo porque define o que os documentos podem conter. O [modelo de briefing](templates/briefing.md) já pede que um repositório público não traga valores, dados de contato nem informações confidenciais.
+2. Crie o repositório remoto vazio, sem README nem licença gerados pela plataforma, e o repositório local ligado a ele, na branch `main`.
+3. Crie dois marcos (milestones), sem data:
+   - "Preparação", com a descrição "Fases 1 a 6 do Engineering Handbook. Resultado: o projeto pronto para a primeira fatia vertical."
+   - "MVP", com a descrição "Resultado: o escopo do MVP do Documento de Visão (docs/product/visao.md) publicado nas lojas. A estimativa vem do roadmap, na fase 5."
+
+   O marco "MVP" espelha o marco do roadmap. Se o roadmap da fase 5 definir outros marcos, os do repositório remoto mudam junto.
+4. Crie uma issue por fase, da 1 à 13, uma de cada vez e em ordem, para a fase N ficar com o número #N. Os marcos não consomem números, mas issues e PRs compartilham a numeração: por isso as issues vêm antes de qualquer PR.
+   - Título: `Fase N: <nome da fase no guia>`, sem crases (ex.: "Fase 7: Backend (apps/api)").
+   - Corpo: a primeira linha é `Checklist da [fase N do guia de desenvolvimento](<link para a seção da fase>), copiado sem alterações. A issue fecha quando todos os itens estiverem marcados.` Em seguida vem a seção inteira da fase, copiada do guia sem alterações, do "Objetivo" ou do "Entregável principal" até o fim da seção. Os links relativos do guia viram links absolutos para o commit do guia que o projeto vai seguir.
+   - Marco: as fases 1 a 6 vão para "Preparação", e as fases 7 a 13, para "MVP".
+   - Nenhum item está feito ainda, então todos entram desmarcados. A exceção é um item que já se sabe que não se aplica: ele entra marcado e riscado, com o motivo: `- [x] ~~<texto do item>~~ (não se aplica: <motivo>)`. Exemplo: a proposta comercial num projeto sem cliente, com o motivo "projeto sem cliente".
+   - A fase 14 não vira issue, porque é contínua. Bugs e dívidas técnicas viram issues quando aparecem, os bugs com o [modelo de relato de bug](templates/bug-report.md). A retrospectiva de cada marco vira uma issue no fim dele.
+5. Faça o primeiro commit e o push direto na `main`, com um `README.md` mínimo.
+   - O README traz o nome do projeto, uma frase sobre o que ele é e o link para o guia, fixado no commit que o projeto vai seguir.
+   - É o único commit fora de um PR, porque um repositório remoto vazio não tem branch de base para abrir um PR.
+   - A mensagem segue o [Conventional Commits](#commits-conventional-commits) e cita no rodapé a issue da fase 6, onde o README está listado. Exemplo: `docs: cria o README com o link para o guia`, com `Refs: #6` no rodapé.
+6. Logo depois do push, proteja a `main`. É um item da fase 6, adiantado:
+   - exija PR para entrar na `main`, sem exigir aprovação: num projeto individual, a plataforma não deixa ninguém aprovar o próprio PR, e vale a autorrevisão que a fase 9 já prevê;
+   - bloqueie o force push e a exclusão da branch;
+   - não abra exceção para ninguém, nem para administradores.
+
+   Depois, na issue da fase 6, marque esse item e transforme o caminho `README.md` em link, conforme a regra abaixo.
+7. Só então começa a fase 1. O briefing e todos os documentos seguintes entram por branch e PR.
+8. Ficam para depois: o quadro de tarefas, que é criado na fase 5, e as labels, que entram quando surgirem as issues das histórias.
+
+**Como as issues de fase são mantidas depois:**
+
+- Toda mudança entra por PR, preenchido com o [modelo de PR](templates/pull-request.md). O PR fica no marco da fase. Quando ele conclui o último item da issue, leva "Closes #N" na seção "Por quê".
+- O merge fecha a issue, mas não marca o item no checklist. Marque o item à mão depois do merge.
+- Quando um PR cria um arquivo listado em "Arquivos" numa issue de fase, o caminho vira um link para o arquivo na `main`, nesse mesmo momento. Caminhos de arquivos que ainda não existem ficam sem link, para não dar erro 404.
 
 ### 1. Descoberta e concepção
 
@@ -339,6 +388,7 @@ O protótipo fica na ferramenta de prototipação, fora do repositório, com o l
 - [ ] Quadro de tarefas com as colunas Backlog → Pronto → Em andamento → Em revisão → Feito, com a ferramenta registrada no radar
 - [ ] Esforço das histórias do MVP estimado, em tamanho relativo (ex.: P, M e G ou story points)
 - [ ] Roadmap por marcos (MVP, v1, v2…), com a estimativa de cada um. Data prevista só nos marcos que forem um compromisso real
+- [ ] Marcos do repositório remoto iguais aos marcos do roadmap
 - [ ] Prazo e preço da proposta revistos com a nova estimativa (se houver cliente)
 - [ ] Cada item do quadro ligado a uma user story de `docs/requirements/` pelo identificador (`US-NNN`)
 
@@ -354,7 +404,7 @@ O quadro de tarefas fica na ferramenta de gestão de tarefas, fora do repositór
 
 **Entregável principal: o repositório pronto para desenvolver**, com o `README.md` da raiz explicando como instalar e rodar o projeto.
 
-- [ ] Repositório remoto criado, com a branch `main` protegida
+- [ ] Repositório remoto criado, com a branch `main` protegida. Este item é feito na [fase 0](#0-repositório-marcos-e-issues)
 - [ ] Estrutura de pastas criada conforme o ADR de organização do repositório
 - [ ] Projetos iniciais do backend, do app e do código compartilhado gerados com a stack decidida
 - [ ] Verificação de tipos no modo mais estrito em todos os pacotes, se a linguagem tiver
@@ -366,7 +416,7 @@ O quadro de tarefas fica na ferramenta de gestão de tarefas, fora do repositór
 
 📁 **Arquivos:**
 
-- README do projeto (como instalar e rodar, e o link para este guia): `README.md`
+- README do projeto (como instalar e rodar), que completa o README mínimo da fase 0: `README.md`
 - Configurações de tipos, lint, formatação e hooks de commit: raiz do repositório
 - Configuração do banco local: `infra/`
 - Exemplo de variáveis de ambiente, um por app: `apps/api/.env.example` e `apps/mobile/.env.example`
