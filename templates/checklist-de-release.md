@@ -22,6 +22,14 @@ incluindo os limites de caracteres dos textos das lojas. Os limites podem mudar:
 - [ ] Build distribuído pelo TestFlight (iOS) e pela faixa de teste interno (Google Play)
 - [ ] Testado em pelo menos um aparelho real de cada plataforma
 
+## Homologação
+
+- [ ] Critérios de aceite das histórias da versão conferidos pelo cliente ou responsável pelo produto no build de teste
+- [ ] Ajustes pedidos corrigidos ou registrados como issues, com a concordância de quem aprova
+- [ ] Versão aprovada para publicação
+
+Aprovada por <!-- nome --> em AAAA-MM-DD.
+
 ## Privacidade
 
 - [ ] Política de privacidade publicada em URL pública e atualizada

@@ -53,9 +53,9 @@ flowchart LR
     S -->|publica builds| L[Lojas de aplicativos]
 ```
 
-| Interface externa | O que troca |
-| --- | --- |
-| <!-- sistema externo --> | <!-- dados enviados e recebidos --> |
+| Interface externa | O que troca | Limites e custo | Se falhar |
+| --- | --- | --- | --- |
+| <!-- sistema externo --> | <!-- dados enviados e recebidos --> | <!-- limite de uso e preço --> | <!-- ex.: tenta de novo, usa o último valor salvo, avisa o usuário --> |
 
 ## 4. Estratégia da solução
 

@@ -5,7 +5,8 @@ Modelo. Copie para docs/product/visao.md e preencha.
 Baseado em: documento Visão do RUP (declaração do problema e declaração de posição do produto)
 e Vision and Scope Document de Karl Wiegers (escopo, fora do escopo, restrições e premissas).
 
-A visão define o problema, para quem é o produto e os limites do escopo.
+O ponto de partida é o briefing (docs/product/briefing.md).
+A visão define o problema, para quem é o produto, como ele se sustenta e os limites do escopo.
 Não coloque aqui requisitos detalhados nem planejamento: eles vão na
 Especificação de Requisitos (docs/requirements/).
 -->
@@ -28,6 +29,17 @@ Especificação de Requisitos (docs/requirements/).
 - **que:** <!-- benefício principal -->
 - **diferentemente de:** <!-- principal alternativa -->
 - **nosso produto:** <!-- diferencial -->
+
+## Modelo de negócio
+
+<!--
+Como o produto se sustenta: assinatura, venda, anúncios, redução de custo interno…
+Se ainda não estiver definido, ou se o produto não tiver fim comercial, diga isso aqui.
+-->
+
+- **Quem paga:** <!-- usuário, empresa, a própria organização -->
+- **Como gera receita ou economia:** <!-- modelo -->
+- **Principais custos:** <!-- ex.: hospedagem, serviços externos, taxas das lojas -->
 
 ## Objetivos e métricas de sucesso
 

@@ -37,6 +37,8 @@
 - Se o destino citado no comentário de um modelo for diferente do caminho que o projeto adotou em ADR, vale o do projeto.
 - Os checklists das fases não são marcados aqui. Copie-os para o quadro de tarefas do projeto (ex.: uma issue por fase) e acompanhe o andamento lá.
 - A [Definition of Done](#definition-of-done) vale para toda tarefa, em qualquer fase.
+- **Cliente ou responsável pelo produto** é quem pede o produto e aprova o resultado. Em um projeto contratado, é o cliente. Em um projeto interno ou próprio, é quem responde pelo produto, que pode ser você. No diagrama da visão geral, ele aparece só como "cliente". Os itens marcados com "se houver cliente" só valem para projetos contratados.
+- Cada aprovação fica registrada no histórico de versões do documento aprovado, com quem aprovou e a data. A aprovação de uma versão do app fica no checklist de release.
 
 ## Práticas transversais
 
@@ -59,7 +61,7 @@ projeto/
 ├── packages/
 │   └── domain/            # tipos, validações e regras de negócio puras, sem dependência de framework
 ├── docs/
-│   ├── product/           # visão, personas, concorrentes, roadmap
+│   ├── product/           # briefing, visão, personas, concorrentes, roadmap
 │   ├── requirements/      # user stories, regras de negócio, requisitos não funcionais
 │   ├── design/            # especificação de UX/UI e link do protótipo
 │   ├── architecture/      # documento de arquitetura, ameaças, radar, estratégia de testes
@@ -124,18 +126,74 @@ Uma tarefa só está pronta quando:
 ## Visão geral
 
 ```mermaid
+%%{init: {"layout": "dagre", "look": "classic", "themeCSS": ".node .nodeLabel {display: block; width: 190px; height: 72px}", "flowchart": {"wrappingWidth": 300, "padding": 8, "nodeSpacing": 14, "rankSpacing": 20, "subGraphTitleMargin": {"top": 8, "bottom": 30}}}}%%
+%% O themeCSS dá o mesmo tamanho a todos os cartões: cada um tem três linhas curtas, separadas por <br/>.
+%% Os cartões "vazio" só alinham as colunas, e as colunas são declaradas de trás para frente para a ordem sair certa no desenho.
 flowchart LR
-    A[1. Descoberta] --> B[2. Requisitos] --> C[3. UX/UI] --> D[4. Arquitetura]
-    D --> E[5. Planejamento] --> F[6. Fundação do repositório]
-
-    subgraph G[Ciclo de entrega - fatia vertical]
-        direction LR
-        G1[Backend e mobile] --> G2[Testes] --> G3[PR e revisão] --> G4[CI/CD e deploy] --> G5[Observar e aprender]
-        G5 --> G1
+    subgraph S6["12 a 14. Publicação e operação"]
+        direction TB
+        F1("<b>Homologação</b><br/>O cliente aprova<br/>antes de publicar")
+        F2("<b>Release</b><br/>Lojas, privacidade<br/>e termos de uso")
+        F3("<b>Observabilidade</b><br/>Erros, métricas<br/>e SLOs")
+        F4("<b>Manutenção e evolução</b><br/>Bugs, feedback<br/>e retrospectivas")
+        F5("&nbsp;<br/>&nbsp;<br/>&nbsp;"):::vazio
+        F1 ~~~ F2 ~~~ F3 ~~~ F4 ~~~ F5
     end
+    subgraph S5["7 a 11. Construção"]
+        direction TB
+        E1("<b>Backend e mobile</b><br/>Código da fatia,<br/>de ponta a ponta")
+        E2("<b>Testes</b><br/>Critérios de aceite<br/>viram casos de teste")
+        E3("<b>PR e revisão</b><br/>Definition of Done<br/>conferida")
+        E4("<b>CI/CD e deploy</b><br/>Staging a cada merge<br/>na main")
+        E5("&nbsp;<br/>&nbsp;<br/>&nbsp;"):::vazio
+        E1 ~~~ E2 ~~~ E3 ~~~ E4 ~~~ E5
+    end
+    subgraph S4["4 a 6. Técnico e planejamento"]
+        direction TB
+        D1("<b>Arquitetura e stack</b><br/>Como o sistema se<br/>divide, em ADRs")
+        D2("<b>Modelo de dados e API</b><br/>Diagrama ER e<br/>contrato OpenAPI")
+        D3("<b>Integrações e LGPD</b><br/>Sistemas externos, dados<br/>pessoais e ameaças")
+        D4("<b>Estimativa e roadmap</b><br/>Esforço, marcos<br/>e prioridades")
+        D5("<b>Fundação do repositório</b><br/>Projeto pronto<br/>para desenvolver")
+        D1 ~~~ D2 ~~~ D3 ~~~ D4 ~~~ D5
+    end
+    subgraph S3["3. UX/UI"]
+        direction TB
+        C1("<b>Fluxos e navegação</b><br/>Mapa das telas e dos<br/>caminhos entre elas")
+        C2("<b>Wireframes</b><br/>Telas simples, para<br/>discutir a estrutura")
+        C3("<b>Protótipo navegável</b><br/>O cliente valida telas,<br/>não texto")
+        C4("<b>Design system</b><br/>Cores, tipografia<br/>e componentes")
+        C5("<b>Teste de usabilidade</b><br/>Com 3 a 5 pessoas e<br/>revisão de acessibilidade")
+        C1 ~~~ C2 ~~~ C3 ~~~ C4 ~~~ C5
+    end
+    subgraph S2["2. Requisitos"]
+        direction TB
+        B1("<b>Levantamento</b><br/>Entrevistas e lista<br/>de necessidades")
+        B2("<b>Requisitos e regras</b><br/>RNF, regras de negócio<br/>e glossário")
+        B3("<b>Épicos e user stories</b><br/>Com critérios de aceite<br/>(Dado/Quando/Então)")
+        B4("<b>Priorização e MVP</b><br/>O que entra na<br/>primeira versão")
+        B5("&nbsp;<br/>&nbsp;<br/>&nbsp;"):::vazio
+        B1 ~~~ B2 ~~~ B3 ~~~ B4 ~~~ B5
+    end
+    subgraph S1["1. Descoberta"]
+        direction TB
+        A1("<b>Briefing</b><br/>Quem pede, o que quer,<br/>prazo e orçamento")
+        A2("<b>Documento de Visão</b><br/>Problema, público-alvo,<br/>negócio e métricas")
+        A3("<b>Personas e pesquisa</b><br/>Quem usa e o que já<br/>existe no mercado")
+        A4("<b>Escopo e proposta</b><br/>O que entra e o que<br/>fica fora do projeto")
+        A5("&nbsp;<br/>&nbsp;<br/>&nbsp;"):::vazio
+        A1 ~~~ A2 ~~~ A3 ~~~ A4 ~~~ A5
+    end
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6
+    S6 ---->|próxima fatia| S5
 
-    F --> G
+    classDef default fill:#c2c2c2,stroke:#a8a8a8,color:#1b1b1b
+    classDef vazio fill:none,stroke:none
+    classDef coluna fill:none,stroke:#808080,stroke-width:2px
+    class S1,S2,S3,S4,S5,S6 coluna
 ```
+
+Cada coluna é uma fase ou um grupo de fases, com a mesma numeração da seção [Fases](#fases), e cada cartão corresponde a um ou mais itens dos checklists dessas fases. As quatro primeiras colunas preparam o projeto, e as duas últimas formam o ciclo de entrega, que se repete a cada fatia vertical. As setas mostram a ordem em que o trabalho começa, e não etapas fechadas: dá para voltar a uma fase anterior sempre que algo mudar. Se uma fase deste guia ganhar ou perder uma etapa, o diagrama muda no mesmo PR.
 
 ## Primeira fatia vertical sugerida
 
@@ -157,17 +215,27 @@ Comece depois de concluir as fases 1 a 6. A primeira fatia é a primeira volta d
 
 **Objetivo:** saber qual problema o app resolve e para quem, antes de escrever código.
 
-**Entregável principal: o Documento de Visão.** É o primeiro documento técnico do projeto. Ele define o problema, para quem é o produto e os limites do escopo, e serve de base para os requisitos, a arquitetura e os ADRs. Ele não traz requisitos detalhados nem planejamento.
+**Entregável principal: o Documento de Visão.** É o primeiro documento técnico do projeto. Ele define o problema, para quem é o produto, como ele se sustenta e os limites do escopo, e serve de base para os requisitos, a arquitetura e os ADRs. Ele não traz requisitos detalhados nem planejamento. O ponto de partida é o briefing, que registra o pedido como ele foi feito.
 
-- [ ] Documento de Visão escrito ([modelo](templates/documento-de-visao.md))
-- [ ] Documento revisado antes de começar os requisitos
+- [ ] Briefing com o cliente ou responsável pelo produto: quem pede, o que quer, prazo e orçamento ([modelo](templates/briefing.md))
+- [ ] Documento de Visão escrito, com o problema, o público-alvo, o modelo de negócio e as métricas de sucesso ([modelo](templates/documento-de-visao.md))
+- [ ] Personas e pesquisa de mercado, na visão: quem usa e o que já existe
+- [ ] Escopo do MVP, na visão: o que entra e o que fica fora
+- [ ] Proposta com escopo, prazo e preço aceita (se houver cliente). O prazo e o preço partem de uma estimativa inicial, revista na fase 5
+- [ ] Documento de Visão aprovado pelo cliente ou responsável pelo produto antes de começar os requisitos
 
 📁 **Arquivos:**
 
+- Briefing: `docs/product/briefing.md`
 - Documento de Visão: `docs/product/visao.md`
 - Personas e análise de concorrentes (só se a seção crescer demais na visão): `docs/product/personas.md` e `docs/product/concorrentes.md`, com o link na visão
 
-📄 **Modelo:** [`documento-de-visao.md`](templates/documento-de-visao.md)
+A proposta fica fora do repositório, junto do contrato, porque traz preço e condições comerciais.
+
+📄 **Modelos:**
+
+- Briefing: [`briefing.md`](templates/briefing.md)
+- Documento de Visão: [`documento-de-visao.md`](templates/documento-de-visao.md)
 
 ### 2. Levantamento de requisitos
 
@@ -175,12 +243,15 @@ Comece depois de concluir as fases 1 a 6. A primeira fatia é a primeira volta d
 
 **Entregável principal: a Especificação de Requisitos.** Ela detalha o que foi definido no Documento de Visão: o que o sistema deve fazer (requisitos funcionais), com que qualidade (requisitos não funcionais) e sob quais regras de negócio. Nas metodologias tradicionais, esse documento se chama ERS (Especificação de Requisitos de Software) e segue a norma ISO/IEC/IEEE 29148. Aqui ele usa o formato ágil, com user stories e critérios de aceite, e fica organizado em uma pasta em vez de um arquivo único, porque cresce ao longo do projeto. Cada requisito recebe um identificador, conforme a convenção de [rastreabilidade](#rastreabilidade).
 
-- [ ] Índice da especificação, com as histórias por épico e prioridade ([modelo](templates/indice-de-requisitos.md))
-- [ ] Requisitos funcionais como user stories, cada uma com critérios de aceite ([modelo](templates/user-story.md))
+- [ ] Levantamento: conversas com o cliente e com usuários, análise dos sistemas e documentos atuais, e uma primeira lista de necessidades, que serve de rascunho do índice da especificação
 - [ ] Regras de negócio ([modelo](templates/regras-de-negocio.md))
 - [ ] Requisitos não funcionais ([modelo](templates/requisitos-nao-funcionais.md))
 - [ ] Glossário do domínio ([modelo](templates/glossario.md))
+- [ ] Índice da especificação, com as histórias organizadas por épico ([modelo](templates/indice-de-requisitos.md))
+- [ ] Requisitos funcionais como user stories, cada uma com critérios de aceite no formato Dado / Quando / Então ([modelo](templates/user-story.md))
+- [ ] Histórias priorizadas com MoSCoW no índice, para definir o que entra na primeira versão (MVP)
 - [ ] Especificação revisada contra o Documento de Visão: tudo o que está no escopo do MVP tem histórias, e nenhuma história está fora do escopo
+- [ ] Especificação aprovada pelo cliente ou responsável pelo produto
 
 📁 **Arquivos:**
 
@@ -202,11 +273,13 @@ Comece depois de concluir as fases 1 a 6. A primeira fatia é a primeira volta d
 
 **Objetivo:** validar as telas antes de implementá-las.
 
-**Entregável principal: a Especificação de UX/UI**, junto com o protótipo navegável. O protótipo mostra as telas; a especificação guarda no repositório os fluxos, o inventário de telas, o design system, os critérios de acessibilidade e o resultado do teste de usabilidade.
+**Entregável principal: a Especificação de UX/UI**, junto com o protótipo navegável. O protótipo mostra as telas; a especificação guarda no repositório os fluxos, o mapa de navegação, o inventário de telas, o design system, os critérios de acessibilidade e o resultado das validações.
 
 - [ ] Fluxos de usuário (ex.: onboarding e os fluxos principais do MVP)
-- [ ] Wireframes
+- [ ] Mapa de navegação: todas as telas e os caminhos entre elas
+- [ ] Wireframes: telas simples, sem cor, para discutir a estrutura
 - [ ] Protótipo navegável, com a ferramenta e o link registrados na especificação
+- [ ] Protótipo validado pelo cliente ou responsável pelo produto. É a etapa-chave da fase: quem não é técnico avalia melhor uma tela do que um texto
 - [ ] Design system: tokens (cores, tipografia, espaçamento) e componentes base
 - [ ] Revisão de acessibilidade: contraste, área de toque, leitor de tela
 - [ ] Teste rápido de usabilidade com 3 a 5 pessoas
@@ -223,7 +296,7 @@ O protótipo fica na ferramenta de prototipação, fora do repositório, com o l
 
 **Objetivo:** tomar as decisões estruturais e registrá-las.
 
-**Entregáveis principais: o Documento de Arquitetura e o Modelo de Ameaças**, além dos ADRs e do contrato da API. O Documento de Arquitetura reúne os diagramas C4 (seções 3 e 5), o modelo de dados (seção 8) e o índice dos ADRs (seção 9). O Modelo de Ameaças registra a análise de segurança. O Radar Tecnológico reúne as opções de cada decisão ainda em aberto.
+**Entregáveis principais: o Documento de Arquitetura e o Modelo de Ameaças**, além dos ADRs e do contrato da API. O Documento de Arquitetura reúne os diagramas C4 (seções 3 e 5), as integrações (seção 3), o modelo de dados (seção 8) e o índice dos ADRs (seção 9). O Modelo de Ameaças registra a análise de segurança. O Radar Tecnológico reúne as opções de cada decisão ainda em aberto.
 
 - [ ] Stack tecnológica definida, em ADR
 - [ ] Organização do repositório e estrutura de pastas definidas, em ADR
@@ -233,6 +306,8 @@ O protótipo fica na ferramenta de prototipação, fora do repositório, com o l
 - [ ] Banco de dados e forma de acesso a ele (ORM, query builder ou SQL direto), em ADR
 - [ ] Modelo de dados (diagrama ER)
 - [ ] Contrato da API em OpenAPI. Decidir em ADR entre *design-first* (escrever o contrato antes) e *code-first* (gerar o contrato a partir do código)
+- [ ] Integrações com sistemas externos: o que cada uma envia e recebe, limites de uso, custo e o que acontece quando ela falha
+- [ ] Dados pessoais mapeados conforme a LGPD: quais são coletados, finalidade, base legal e tempo de guarda. O mapa já é a seção 2 da Política de Privacidade, concluída na fase 12
 - [ ] Estratégia de autenticação, em ADR
 - [ ] Estratégia offline e de sincronização (se for requisito)
 - [ ] Modelagem de ameaças: OWASP API Security Top 10 e OWASP MASVS (mobile)
@@ -245,6 +320,7 @@ O protótipo fica na ferramenta de prototipação, fora do repositório, com o l
 - Radar Tecnológico: `docs/architecture/radar-tecnologico.md`
 - ADRs, um por decisão: `docs/adr/NNNN-titulo-curto.md`
 - Contrato da API: `docs/api/openapi.yaml`
+- Mapa de dados pessoais: seção 2 de `docs/release/politica-de-privacidade.md`
 
 📄 **Modelos:**
 
@@ -253,6 +329,7 @@ O protótipo fica na ferramenta de prototipação, fora do repositório, com o l
 - ADR: [`adr.md`](templates/adr.md)
 - Radar Tecnológico: [`radar-tecnologico.md`](templates/radar-tecnologico.md)
 - Contrato da API: [`openapi.yaml`](templates/openapi.yaml)
+- Política de Privacidade (só a seção 2 nesta fase): [`politica-de-privacidade.md`](templates/politica-de-privacidade.md)
 
 ### 5. Planejamento
 
@@ -260,7 +337,9 @@ O protótipo fica na ferramenta de prototipação, fora do repositório, com o l
 
 - [ ] Método de trabalho definido (ex.: Kanban, que funciona bem para quem trabalha sozinho ou em time pequeno)
 - [ ] Quadro de tarefas com as colunas Backlog → Pronto → Em andamento → Em revisão → Feito, com a ferramenta registrada no radar
-- [ ] Roadmap por marcos: MVP, v1, v2…
+- [ ] Esforço das histórias do MVP estimado, em tamanho relativo (ex.: P, M e G ou story points)
+- [ ] Roadmap por marcos (MVP, v1, v2…), com a estimativa de cada um. Data prevista só nos marcos que forem um compromisso real
+- [ ] Prazo e preço da proposta revistos com a nova estimativa (se houver cliente)
 - [ ] Cada item do quadro ligado a uma user story de `docs/requirements/` pelo identificador (`US-NNN`)
 
 📁 **Arquivos:**
@@ -344,6 +423,7 @@ O quadro de tarefas fica na ferramenta de gestão de tarefas, fora do repositór
 
 **Entregável principal: a Estratégia de Testes**, que define o que testar, em qual nível, com quais critérios e com quais ferramentas, cada uma registrada em ADR. O [modelo de Pull Request](templates/pull-request.md) leva a Definition of Done para todo PR.
 
+- [ ] Critérios de aceite das histórias transformados em casos de teste, com o identificador da história (ver [rastreabilidade](#rastreabilidade))
 - [ ] Testes unitários das regras de domínio, com TDD nas regras críticas (ex.: prazos, recorrências, permissões)
 - [ ] Testes de integração da API com banco real e testes de ponta a ponta da API
 - [ ] Testes de componentes no app
@@ -401,10 +481,11 @@ O quadro de tarefas fica na ferramenta de gestão de tarefas, fora do repositór
 
 ### 12. Release
 
-**Entregáveis principais: a Política de Privacidade, os Termos de Uso e o checklist de release** de cada versão publicada nas lojas.
+**Entregáveis principais: a Política de Privacidade, os Termos de Uso e o checklist de release** de cada versão publicada nas lojas, que também registra a homologação.
 
 - [ ] Beta pelo TestFlight (iOS) e pelo teste interno do Google Play
-- [ ] Política de privacidade e termos de uso (LGPD)
+- [ ] Homologação: o cliente ou responsável pelo produto confere a versão beta contra os critérios de aceite e aprova antes da publicação
+- [ ] Política de privacidade, a partir do mapa de dados pessoais da fase 4, e termos de uso (LGPD)
 - [ ] Formulários de privacidade das lojas (App Privacy e Data safety)
 - [ ] Página nas lojas: ícone, screenshots e descrição
 - [ ] Rollout gradual
@@ -468,6 +549,7 @@ Bugs e dívida técnica ficam como issues no repositório remoto, não como arqu
 
 | Documento | Fase | Modelo | Baseado em | Destino |
 | --- | --- | --- | --- | --- |
+| Briefing | 1 | [`briefing.md`](templates/briefing.md) | Termo de abertura do projeto (PMBOK) | `docs/product/briefing.md` |
 | Documento de Visão | 1 | [`documento-de-visao.md`](templates/documento-de-visao.md) | RUP (Visão) e Wiegers (Vision and Scope) | `docs/product/visao.md` |
 | Índice da Especificação de Requisitos | 2 | [`indice-de-requisitos.md`](templates/indice-de-requisitos.md) | Product Backlog (Scrum) e MoSCoW | `docs/requirements/README.md` |
 | User story | 2 | [`user-story.md`](templates/user-story.md) | Connextra e Gherkin | `docs/requirements/historias/US-NNN-titulo-curto.md` |
@@ -486,7 +568,7 @@ Bugs e dívida técnica ficam como issues no repositório remoto, não como arqu
 | Modelo de Pull Request | 9 | [`pull-request.md`](templates/pull-request.md) | Modelos de PR do GitHub | `.github/pull_request_template.md`, no projeto ou no repositório `.github` da conta |
 | Changelog | 10 | [`changelog.md`](templates/changelog.md) | Keep a Changelog e SemVer | `apps/api/CHANGELOG.md`, `apps/mobile/CHANGELOG.md` |
 | Runbook | 11 e 13 | [`runbook.md`](templates/runbook.md) | Estrutura usual de runbooks em SRE | `docs/operations/runbooks/titulo-curto.md` |
-| Política de Privacidade | 12 | [`politica-de-privacidade.md`](templates/politica-de-privacidade.md) | LGPD, arts. 9 e 18 | `docs/release/politica-de-privacidade.md` |
+| Política de Privacidade | 4 e 12 | [`politica-de-privacidade.md`](templates/politica-de-privacidade.md) | LGPD, arts. 9 e 18 | `docs/release/politica-de-privacidade.md` |
 | Termos de Uso | 12 | [`termos-de-uso.md`](templates/termos-de-uso.md) | Estrutura comum de apps (sem padrão validado) | `docs/release/termos-de-uso.md` |
 | Checklist de release | 12 | [`checklist-de-release.md`](templates/checklist-de-release.md) | Requisitos da App Store Connect e do Play Console | `docs/release/release-X.Y.Z.md` |
 | SLOs | 13 | [`slo.md`](templates/slo.md) | Google SRE Workbook | `docs/operations/slo.md` |

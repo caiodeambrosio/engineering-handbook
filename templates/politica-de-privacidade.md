@@ -6,6 +6,8 @@ Baseado em: Lei Geral de Proteção de Dados (Lei 13.709/2018). As seções cobr
 (finalidade, forma e duração do tratamento, identificação e contato do controlador, uso compartilhado,
 responsabilidades e direitos do titular) e os direitos do art. 18.
 
+A seção 2 é preenchida na fase 4 do guia, como mapa de dados pessoais. O resto é concluído na fase 12, antes do release.
+
 Atenção:
 - Este modelo não substitui orientação jurídica. Revise o texto final com um profissional antes de publicar.
 - As lojas exigem a política publicada em uma URL pública, e os formulários de privacidade

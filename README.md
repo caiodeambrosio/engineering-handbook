@@ -11,7 +11,7 @@ O guia diz o que produzir em cada fase de um projeto, onde guardar cada artefato
 | Conteúdo | O que tem |
 | --- | --- |
 | [`guia-de-desenvolvimento.md`](guia-de-desenvolvimento.md) | As 14 fases do processo, com entregáveis e checklists; as convenções (estrutura do repositório, branches, commits, rastreabilidade, Definition of Done); e o índice de documentos |
-| [`templates/`](templates/) | 25 modelos de documentos, um para cada entregável do guia |
+| [`templates/`](templates/) | 26 modelos de documentos, um para cada entregável do guia |
 
 ## Princípios
 
@@ -25,18 +25,18 @@ O guia diz o que produzir em cada fase de um projeto, onde guardar cada artefato
 
 | Fase | Entregável principal |
 | --- | --- |
-| 1. Descoberta e concepção | Documento de Visão |
+| 1. Descoberta e concepção | Documento de Visão, a partir do briefing |
 | 2. Levantamento de requisitos | Especificação de Requisitos: user stories, regras de negócio, requisitos não funcionais e glossário |
-| 3. Design de UX/UI | Especificação de UX/UI e protótipo navegável |
+| 3. Design de UX/UI | Especificação de UX/UI e protótipo navegável, validado pelo cliente |
 | 4. Arquitetura | Documento de Arquitetura, Modelo de Ameaças, ADRs, Radar Tecnológico e contrato OpenAPI |
-| 5. Planejamento | Roadmap Now-Next-Later |
+| 5. Planejamento | Roadmap Now-Next-Later, com estimativa por marco |
 | 6. Fundação do repositório | Repositório pronto para desenvolver |
 | 7. Backend | API funcionando e documentada |
 | 8. Mobile | App funcionando |
 | 9. Qualidade e testes | Estratégia de Testes |
 | 10. CI/CD | Pipeline de CI/CD e changelog |
 | 11. Infraestrutura e deploy | Ambiente de produção e runbooks |
-| 12. Release | Política de Privacidade, Termos de Uso e checklist de release |
+| 12. Release | Política de Privacidade, Termos de Uso e checklist de release, com a homologação |
 | 13. Observabilidade e operação | SLOs e runbooks de alerta |
 | 14. Manutenção e evolução | Post-mortems, retrospectivas e issues |
 

@@ -39,11 +39,15 @@ e se liga a um objetivo do Documento de Visão. Datas são opcionais e só fazem
 
 ## Marcos
 
-<!-- Opcional. Agrupamentos de entrega com um resultado claro (ex.: MVP, v1). -->
+<!--
+Agrupamentos de entrega com um resultado claro (ex.: MVP, v1).
+Estimativa: a soma do esforço das histórias do marco, em tamanho relativo (ex.: story points) ou em semanas.
+Data prevista: só para marcos que forem um compromisso real, como o prazo combinado com o cliente. Nos outros, deixe em branco.
+-->
 
-| Marco | Resultado esperado | Iniciativas |
-| --- | --- | --- |
-| MVP | <!-- o que o usuário consegue fazer --> | <!-- iniciativas incluídas --> |
+| Marco | Resultado esperado | Iniciativas | Estimativa | Data prevista |
+| --- | --- | --- | --- | --- |
+| MVP | <!-- o que o usuário consegue fazer --> | <!-- iniciativas incluídas --> | <!-- esforço --> | <!-- AAAA-MM-DD ou em branco --> |
 
 ## Histórico de versões
 
