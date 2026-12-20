@@ -38,6 +38,7 @@
 - Os modelos de documentos ficam na pasta [`templates/`](templates/) deste repositório (📄) e só vão para o projeto quando o documento é criado. Para criar um documento, abra o modelo, copie o conteúdo para o destino indicado na fase e preencha. As instruções de cada modelo ficam em comentários (`<!-- -->`), que o GitHub esconde na visualização normal: abra o modelo na visão **Code** ou **Raw** para vê-las. O comentário do topo diz também em qual modelo de mercado ele se baseia. O [índice de documentos](#índice-de-documentos) reúne todos em uma tabela.
 - Se o destino citado no comentário de um modelo for diferente do caminho que o projeto adotou em ADR, vale o do projeto.
 - Os checklists das fases não são marcados aqui. Na fase 0, cada fase de 1 a 13 vira uma issue do projeto, com o checklist copiado, e o andamento é marcado nela.
+- **O trabalho é orientado a tarefas.** Uma tarefa é um item do checklist de uma issue de fase, ou uma issue própria, como as de histórias e de bugs, que pode ser uma sub-issue. Cada tarefa é entregue em um único commit, numa branch e num PR só dela. O trabalho anda uma tarefa por vez: a próxima só começa quando o responsável pelo projeto pede. Depois do merge, a tarefa é marcada como concluída também no repositório remoto, e a issue de fase fecha quando todos os itens do checklist estão marcados, como diz a [fase 0](#0-repositório-marcos-e-issues).
 - A [Definition of Done](#definition-of-done) vale para toda tarefa, em qualquer fase.
 - **Cliente ou responsável pelo produto** é quem pede o produto e aprova o resultado. Em um projeto contratado, é o cliente. Em um projeto interno ou próprio, é quem responde pelo produto, que pode ser você. No diagrama da visão geral, ele aparece só como "cliente". Os itens marcados com "se houver cliente" só valem para projetos contratados.
 - Cada aprovação fica registrada no histórico de versões do documento aprovado, com quem aprovou e a data. A aprovação de uma versão do app fica no checklist de release.
@@ -259,7 +260,9 @@ Comece depois de concluir as fases 1 a 6. A primeira fatia é a primeira volta d
 **Como as issues de fase são mantidas depois:**
 
 - Toda mudança entra por PR, preenchido com o [modelo de PR](templates/pull-request.md). O PR fica no marco da fase. Quando ele conclui o último item da issue, leva "Closes #N" na seção "Por quê".
-- O merge fecha a issue, mas não marca o item no checklist. Marque o item à mão depois do merge.
+- Cada item do checklist é entregue em um único commit, num PR só dele. Se a revisão pedir ajustes, eles entram em novos commits no mesmo PR, e o merge por squash mantém um único commit do item na `main`.
+- Uma tarefa só está concluída depois do merge do PR que a entrega, como pede a [Definition of Done](#definition-of-done). O merge fecha a issue, mas não marca o item no checklist: marque o item à mão logo depois do merge.
+- Uma tarefa que é uma issue ou sub-issue própria fecha com o merge do PR que leva "Closes #N". Uma tarefa que não passa por PR, como uma configuração na plataforma, é marcada ou fechada assim que é feita.
 - Quando um PR cria um arquivo listado em "Arquivos" numa issue de fase, o caminho vira um link para o arquivo na `main`, nesse mesmo momento. Caminhos de arquivos que ainda não existem ficam sem link, para não dar erro 404.
 
 ### 1. Descoberta e concepção
