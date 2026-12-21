@@ -21,12 +21,14 @@ Como [tipo de usuário], quero [ação] para [benefício].
 
 <!--
 Um cenário por comportamento esperado, incluindo os casos de erro.
+O bloco começa pelo nome da funcionalidade, sem repetir a frase da seção
+História: ela fica num lugar só, e uma mudança na história não precisa
+ser feita duas vezes.
 O cenário abaixo é um exemplo: substitua pelos cenários da sua história.
 -->
 
 ```gherkin
 Funcionalidade: Concluir tarefa
-  Como usuário, quero marcar uma tarefa como concluída para saber o que ainda falta fazer.
 
   Cenário: Tarefa aberta
     Dado que estou autenticado e a lista "Casa" tem 3 tarefas abertas
