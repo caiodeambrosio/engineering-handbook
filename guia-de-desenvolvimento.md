@@ -102,6 +102,8 @@ Tipos mais usados: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `ci`. O e
 
 **Pausa antes do commit:** antes de cada commit, há uma pausa para o responsável pelo projeto conferir tudo o que foi criado, alterado e removido, com a lista de arquivos e o diff de cada um. O commit só é feito depois dessa conferência, mesmo quando a mudança foi preparada por outra pessoa ou gerada por uma ferramenta. A revisão do PR continua valendo, mas acontece tarde: até lá, a mudança já está no histórico e no repositório remoto, e um arquivo errado, um segredo ou um dado pessoal fica difícil de tirar.
 
+**Propostas validadas antes do commit:** quando um documento traz uma proposta, isto é, uma decisão que cabe ao cliente ou ao responsável pelo produto e que ele ainda não tomou, ela é apresentada e validada com ele antes do commit. Nenhum documento entra no repositório com pontos a validar: a decisão já vem escrita no texto, com a origem registrada (por exemplo, "Validação de AAAA-MM-DD"). Validar depois do commit obriga a reescrever arquivos já revisados e deixa no histórico regras que ninguém decidiu. A aprovação do documento continua sendo um passo à parte: ela confere o conjunto, e não decide pontos soltos.
+
 ### Rastreabilidade
 
 Todo requisito tem um identificador permanente, que nunca é reaproveitado: `US-NNN` para histórias, `RN-NN` para regras de negócio e `RNF-NN` para requisitos não funcionais. Os identificadores ligam os artefatos entre si:
